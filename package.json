@@ -1,0 +1,15 @@
+{
+  "name": "molecule-field",
+  "private": true,
+  "type": "module",
+  "description": "Generator for animated backgrounds of floating ball-and-stick molecules, with a browser editor.",
+  "scripts": {
+    "test": "node --test",
+    "bake": "node scripts/bake-library.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "openchemlib": "9.26.0",
+    "three": "0.169.0"
+  }
+}

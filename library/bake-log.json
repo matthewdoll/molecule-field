@@ -1,0 +1,495 @@
+{
+  "entries": [
+    {
+      "id": "caffeine",
+      "name": "Caffeine",
+      "group": "small",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "2519"
+      },
+      "file": "caffeine.json",
+      "atoms": 24,
+      "heavyAtoms": 14,
+      "warnings": [],
+      "seconds": 1.9,
+      "bakedAt": "2026-12-11T21:50:06.971Z"
+    },
+    {
+      "id": "theobromine",
+      "name": "Theobromine",
+      "group": "small",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "5429"
+      },
+      "file": "theobromine.json",
+      "atoms": 21,
+      "heavyAtoms": 13,
+      "warnings": [],
+      "seconds": 0.4,
+      "bakedAt": "2026-12-11T21:50:07.375Z"
+    },
+    {
+      "id": "aspirin",
+      "name": "Aspirin",
+      "group": "small",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "2244"
+      },
+      "file": "aspirin.json",
+      "atoms": 21,
+      "heavyAtoms": 13,
+      "warnings": [],
+      "seconds": 0.6,
+      "bakedAt": "2026-12-11T21:50:07.953Z"
+    },
+    {
+      "id": "paracetamol",
+      "name": "Paracetamol",
+      "group": "small",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "1983"
+      },
+      "file": "paracetamol.json",
+      "atoms": 20,
+      "heavyAtoms": 11,
+      "warnings": [],
+      "seconds": 0.4,
+      "bakedAt": "2026-12-11T21:50:08.383Z"
+    },
+    {
+      "id": "ibuprofen",
+      "name": "Ibuprofen",
+      "group": "small",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "3672"
+      },
+      "file": "ibuprofen.json",
+      "atoms": 33,
+      "heavyAtoms": 15,
+      "warnings": [],
+      "seconds": 0.3,
+      "bakedAt": "2026-12-11T21:50:08.686Z"
+    },
+    {
+      "id": "nicotine",
+      "name": "Nicotine",
+      "group": "small",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "89594"
+      },
+      "file": "nicotine.json",
+      "atoms": 26,
+      "heavyAtoms": 12,
+      "warnings": [],
+      "seconds": 0.3,
+      "bakedAt": "2026-12-11T21:50:09.003Z"
+    },
+    {
+      "id": "menthol",
+      "name": "Menthol",
+      "group": "small",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "1254"
+      },
+      "file": "menthol.json",
+      "atoms": 31,
+      "heavyAtoms": 11,
+      "warnings": [],
+      "seconds": 0.3,
+      "bakedAt": "2026-12-11T21:50:09.340Z"
+    },
+    {
+      "id": "vanillin",
+      "name": "Vanillin",
+      "group": "small",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "1183"
+      },
+      "file": "vanillin.json",
+      "atoms": 19,
+      "heavyAtoms": 11,
+      "warnings": [],
+      "seconds": 0.3,
+      "bakedAt": "2026-12-11T21:50:09.658Z"
+    },
+    {
+      "id": "capsaicin",
+      "name": "Capsaicin",
+      "group": "small",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "1548943"
+      },
+      "file": "capsaicin.json",
+      "atoms": 49,
+      "heavyAtoms": 22,
+      "warnings": [],
+      "seconds": 0.3,
+      "bakedAt": "2026-12-11T21:50:09.985Z"
+    },
+    {
+      "id": "dopamine",
+      "name": "Dopamine",
+      "group": "small",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "681"
+      },
+      "file": "dopamine.json",
+      "atoms": 22,
+      "heavyAtoms": 11,
+      "warnings": [],
+      "seconds": 0.3,
+      "bakedAt": "2026-12-11T21:50:10.291Z"
+    },
+    {
+      "id": "serotonin",
+      "name": "Serotonin",
+      "group": "small",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "5202"
+      },
+      "file": "serotonin.json",
+      "atoms": 25,
+      "heavyAtoms": 13,
+      "warnings": [],
+      "seconds": 0.3,
+      "bakedAt": "2026-12-11T21:50:10.597Z"
+    },
+    {
+      "id": "adrenaline",
+      "name": "Adrenaline",
+      "group": "small",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "5816"
+      },
+      "file": "adrenaline.json",
+      "atoms": 26,
+      "heavyAtoms": 13,
+      "warnings": [],
+      "seconds": 0.3,
+      "bakedAt": "2026-12-11T21:50:10.943Z"
+    },
+    {
+      "id": "glucose",
+      "name": "Glucose",
+      "group": "small",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "5793"
+      },
+      "file": "glucose.json",
+      "atoms": 24,
+      "heavyAtoms": 12,
+      "warnings": [],
+      "seconds": 0.3,
+      "bakedAt": "2026-12-11T21:50:11.265Z"
+    },
+    {
+      "id": "ascorbic-acid",
+      "name": "Ascorbic acid",
+      "group": "small",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "54670067"
+      },
+      "file": "ascorbic-acid.json",
+      "atoms": 20,
+      "heavyAtoms": 12,
+      "warnings": [],
+      "seconds": 0.3,
+      "bakedAt": "2026-12-11T21:50:11.614Z"
+    },
+    {
+      "id": "cholesterol",
+      "name": "Cholesterol",
+      "group": "medium",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "5997"
+      },
+      "file": "cholesterol.json",
+      "atoms": 74,
+      "heavyAtoms": 28,
+      "warnings": [],
+      "seconds": 0.3,
+      "bakedAt": "2026-12-11T21:50:11.937Z"
+    },
+    {
+      "id": "testosterone",
+      "name": "Testosterone",
+      "group": "medium",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "6013"
+      },
+      "file": "testosterone.json",
+      "atoms": 49,
+      "heavyAtoms": 21,
+      "warnings": [],
+      "seconds": 0.7,
+      "bakedAt": "2026-12-11T21:50:45.329Z"
+    },
+    {
+      "id": "estradiol",
+      "name": "Estradiol",
+      "group": "medium",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "5757"
+      },
+      "file": "estradiol.json",
+      "atoms": 44,
+      "heavyAtoms": 20,
+      "warnings": [],
+      "seconds": 0.5,
+      "bakedAt": "2026-12-11T21:50:12.539Z"
+    },
+    {
+      "id": "morphine",
+      "name": "Morphine",
+      "group": "medium",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "5288826"
+      },
+      "file": "morphine.json",
+      "atoms": 40,
+      "heavyAtoms": 21,
+      "warnings": [],
+      "seconds": 0.6,
+      "bakedAt": "2026-12-11T21:50:13.186Z"
+    },
+    {
+      "id": "quinine",
+      "name": "Quinine",
+      "group": "medium",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "3034034"
+      },
+      "file": "quinine.json",
+      "atoms": 48,
+      "heavyAtoms": 24,
+      "warnings": [],
+      "seconds": 0.5,
+      "bakedAt": "2026-12-11T21:50:13.670Z"
+    },
+    {
+      "id": "strychnine",
+      "name": "Strychnine",
+      "group": "medium",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "441071"
+      },
+      "file": "strychnine.json",
+      "atoms": 47,
+      "heavyAtoms": 25,
+      "warnings": [],
+      "seconds": 0.4,
+      "bakedAt": "2026-12-11T21:50:14.053Z"
+    },
+    {
+      "id": "penicillin-g",
+      "name": "Penicillin G",
+      "group": "medium",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "5904"
+      },
+      "file": "penicillin-g.json",
+      "atoms": 41,
+      "heavyAtoms": 23,
+      "warnings": [],
+      "seconds": 0.4,
+      "bakedAt": "2026-12-11T21:50:14.450Z"
+    },
+    {
+      "id": "artemisinin",
+      "name": "Artemisinin",
+      "group": "medium",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "68827"
+      },
+      "file": "artemisinin.json",
+      "atoms": 42,
+      "heavyAtoms": 20,
+      "warnings": [],
+      "seconds": 0.4,
+      "bakedAt": "2026-12-11T21:50:14.815Z"
+    },
+    {
+      "id": "beta-carotene",
+      "name": "β-Carotene",
+      "group": "medium",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "5280489"
+      },
+      "file": "beta-carotene.json",
+      "atoms": 96,
+      "heavyAtoms": 40,
+      "warnings": [],
+      "seconds": 0.3,
+      "bakedAt": "2026-12-11T21:50:15.153Z"
+    },
+    {
+      "id": "paclitaxel",
+      "name": "Paclitaxel",
+      "group": "large",
+      "ok": true,
+      "source": {
+        "kind": "pdb-ccd",
+        "ref": "TA1"
+      },
+      "file": "paclitaxel.json",
+      "atoms": 113,
+      "heavyAtoms": 62,
+      "warnings": [],
+      "seconds": 1.4,
+      "bakedAt": "2026-12-11T21:50:16.528Z"
+    },
+    {
+      "id": "erythromycin",
+      "name": "Erythromycin",
+      "group": "large",
+      "ok": true,
+      "source": {
+        "kind": "pdb-ccd",
+        "ref": "ERY"
+      },
+      "file": "erythromycin.json",
+      "atoms": 118,
+      "heavyAtoms": 51,
+      "warnings": [],
+      "seconds": 0.9,
+      "bakedAt": "2026-12-11T21:50:17.465Z"
+    },
+    {
+      "id": "vancomycin",
+      "name": "Vancomycin",
+      "group": "large",
+      "ok": true,
+      "source": {
+        "kind": "generated",
+        "ref": "C[C@H]1[C@H]([C@@](C[C@@H](O1)O[C@@H]2[C@H]([C@@H]([C@H](O[C@H]2OC3=C4C=C5C=C3OC6=C(C=C(C=C6)[C@H]([C@H](C(=O)N[C@H](C(=O)N[C@H]5C(=O)N[C@@H]7C8=CC(=C(C=C8)O)C9=C(C=C(C=C9O)O)[C@H](NC(=O)[C@H]([C@@H](C1=CC(=C(O4)C=C1)Cl)O)NC7=O)C(=O)O)CC(=O)N)NC(=O)[C@@H](CC(C)C)NC)O)Cl)CO)O)O)(C)N)O"
+      },
+      "file": "vancomycin.json",
+      "atoms": 176,
+      "heavyAtoms": 101,
+      "warnings": [],
+      "seconds": 19.4,
+      "bakedAt": "2026-12-11T21:50:36.830Z"
+    },
+    {
+      "id": "heme",
+      "name": "Heme",
+      "group": "large",
+      "ok": true,
+      "source": {
+        "kind": "pdb-ccd",
+        "ref": "HEM"
+      },
+      "file": "heme.json",
+      "atoms": 75,
+      "heavyAtoms": 43,
+      "warnings": [],
+      "seconds": 0.2,
+      "bakedAt": "2026-12-11T21:50:37.049Z"
+    },
+    {
+      "id": "chlorophyll-a",
+      "name": "Chlorophyll a",
+      "group": "large",
+      "ok": true,
+      "source": {
+        "kind": "pdb-ccd",
+        "ref": "CLA"
+      },
+      "file": "chlorophyll-a.json",
+      "atoms": 137,
+      "heavyAtoms": 65,
+      "warnings": [],
+      "seconds": 0.4,
+      "bakedAt": "2026-12-11T21:50:37.489Z"
+    },
+    {
+      "id": "cyanocobalamin",
+      "name": "Cyanocobalamin (B12)",
+      "group": "large",
+      "ok": false,
+      "query": {
+        "ccd": "CNC"
+      },
+      "reason": "atoms 69 and 163 are 0.47 Å apart: not a usable 3D structure",
+      "bakedAt": "2026-12-11T21:50:37.699Z"
+    },
+    {
+      "id": "c60",
+      "name": "Buckminsterfullerene (C60)",
+      "group": "large",
+      "ok": true,
+      "source": {
+        "kind": "pdb-ccd",
+        "ref": "60C"
+      },
+      "file": "c60.json",
+      "atoms": 60,
+      "heavyAtoms": 60,
+      "warnings": [],
+      "seconds": 0.4,
+      "bakedAt": "2026-12-11T21:50:38.110Z"
+    },
+    {
+      "id": "atp",
+      "name": "ATP",
+      "group": "large",
+      "ok": true,
+      "source": {
+        "kind": "pubchem",
+        "ref": "5957"
+      },
+      "file": "atp.json",
+      "atoms": 47,
+      "heavyAtoms": 31,
+      "warnings": [],
+      "seconds": 0.3,
+      "bakedAt": "2026-12-11T21:50:38.447Z"
+    }
+  ]
+}

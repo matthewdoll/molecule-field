@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>chem smoke page</title>
+<!-- Development check for the structure pipeline, not product UI. Serve the repo root and open /chem/dev.html. -->
+<script type="importmap">
+{ "imports": { "openchemlib": "https://unpkg.com/openchemlib@9.26.0/dist/openchemlib.js" } }
+</script>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 1.5rem; max-width: 60rem; }
+  input[type=text] { width: 30rem; }
+  pre { background: #f4f4f4; padding: .75rem; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>chem smoke page</h1>
+<form id="f">
+  <input type="text" id="q" value="caffeine" aria-label="Query">
+  <button>Resolve</button> <button type="button" id="cancel">Cancel</button>
+  <input type="file" id="file" aria-label="Structure file">
+</form>
+<p>Presets:
+  <button type="button" data-q="caffeine">caffeine</button>
+  <button type="button" data-q="4-(2-chloroethyl)-3-methylheptan-2-one">IUPAC name</button>
+  <button type="button" data-q="CC(C)Cc1ccc(cc1)C(C)C(=O)O">SMILES</button>
+  <button type="button" data-q="paclitaxel">paclitaxel</button>
+  <button type="button" id="gen">force worker generation (paclitaxel SMILES)</button>
+  <button type="button" id="dna">DNA</button>
+</p>
+<pre id="out">ready</pre>
+<script type="module">
+import { resolveQuery } from './resolve.js';
+import { generateInWorker } from './generate-client.js';
+import { importStructureFile } from './structure.js';
+import { buildBDNA } from './dna.js';
+
+const out = document.getElementById('out');
+const log = (s) => { out.textContent += `\n${s}`; };
+let controller;
+
+const summary = (r, t0) => {
+  const counts = {};
+  for (const e of r.elements) counts[e] = (counts[e] ?? 0) + 1;
+  return JSON.stringify({ name: r.name, source: r.source, atoms: r.elements.length, formula: counts,
+    bonds: r.bonds.length, warnings: r.warnings, seconds: ((performance.now() - t0) / 1000).toFixed(1) }, null, 1);
+};
+
+async function run(query) {
+  controller?.abort();
+  controller = new AbortController();
+  out.textContent = `resolving ${query}`;
+  const t0 = performance.now();
+  try {
+    const r = await resolveQuery(query, { signal: controller.signal, onProgress: (p) => log(`[${p.stage}] ${p.message}`) });
+    log(summary(r, t0));
+    window.lastResult = r;
+  } catch (e) { log(`${e.name}: ${e.message}`); }
+}
+
+document.getElementById('f').onsubmit = (e) => { e.preventDefault(); run(document.getElementById('q').value); };
+document.getElementById('cancel').onclick = () => controller?.abort();
+for (const b of document.querySelectorAll('[data-q]')) b.onclick = () => run(b.dataset.q);
+document.getElementById('gen').onclick = async () => {
+  out.textContent = 'worker generation';
+  const t0 = performance.now();
+  try {
+    const s = await generateInWorker('CC1=C2[C@H](C(=O)[C@@]3([C@H](C[C@@H]4[C@]([C@H]3[C@@H]([C@@](C2(C)C)(C[C@@H]1OC(=O)[C@@H]([C@H](C5=CC=CC=C5)NC(=O)C6=CC=CC=C6)O)O)OC(=O)C7=CC=CC=C7)(CO4)OC(=O)C)O)C)OC(=O)C',
+      { onProgress: (p) => log(`[worker] ${p.message}`) });
+    log(summary({ name: 'paclitaxel (generated)', source: { kind: 'generated' }, warnings: [], ...s }, t0));
+  } catch (e) { log(`${e.name}: ${e.message}`); }
+};
+document.getElementById('dna').onclick = () => {
+  const d = buildBDNA('GATTACAGATTACAGCGCAT');
+  out.textContent = JSON.stringify({ sequence: d.sequence, atoms: d.atomic.elements.length, bonds: d.atomic.bonds.length, rungs: d.cartoon.rungs.length });
+};
+document.getElementById('file').onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try { out.textContent = summary(importStructureFile(await f.text(), f.name), performance.now()); }
+  catch (err) { out.textContent = `${err.name}: ${err.message}`; }
+};
+</script>
+</body>
+</html>

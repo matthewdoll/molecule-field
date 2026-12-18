@@ -1,0 +1,366 @@
+{
+  "format": "molecule-field/library",
+  "version": 1,
+  "molecules": [
+    {
+      "id": "caffeine",
+      "name": "Caffeine",
+      "group": "small",
+      "source": {
+        "kind": "pubchem",
+        "ref": "2519"
+      },
+      "atoms": 24,
+      "heavyAtoms": 14,
+      "file": "caffeine.json"
+    },
+    {
+      "id": "theobromine",
+      "name": "Theobromine",
+      "group": "small",
+      "source": {
+        "kind": "pubchem",
+        "ref": "5429"
+      },
+      "atoms": 21,
+      "heavyAtoms": 13,
+      "file": "theobromine.json"
+    },
+    {
+      "id": "aspirin",
+      "name": "Aspirin",
+      "group": "small",
+      "source": {
+        "kind": "pubchem",
+        "ref": "2244"
+      },
+      "atoms": 21,
+      "heavyAtoms": 13,
+      "file": "aspirin.json"
+    },
+    {
+      "id": "paracetamol",
+      "name": "Paracetamol",
+      "group": "small",
+      "source": {
+        "kind": "pubchem",
+        "ref": "1983"
+      },
+      "atoms": 20,
+      "heavyAtoms": 11,
+      "file": "paracetamol.json"
+    },
+    {
+      "id": "ibuprofen",
+      "name": "Ibuprofen",
+      "group": "small",
+      "source": {
+        "kind": "pubchem",
+        "ref": "3672"
+      },
+      "atoms": 33,
+      "heavyAtoms": 15,
+      "file": "ibuprofen.json"
+    },
+    {
+      "id": "nicotine",
+      "name": "Nicotine",
+      "group": "small",
+      "source": {
+        "kind": "pubchem",
+        "ref": "89594"
+      },
+      "atoms": 26,
+      "heavyAtoms": 12,
+      "file": "nicotine.json"
+    },
+    {
+      "id": "menthol",
+      "name": "Menthol",
+      "group": "small",
+      "source": {
+        "kind": "pubchem",
+        "ref": "1254"
+      },
+      "atoms": 31,
+      "heavyAtoms": 11,
+      "file": "menthol.json"
+    },
+    {
+      "id": "vanillin",
+      "name": "Vanillin",
+      "group": "small",
+      "source": {
+        "kind": "pubchem",
+        "ref": "1183"
+      },
+      "atoms": 19,
+      "heavyAtoms": 11,
+      "file": "vanillin.json"
+    },
+    {
+      "id": "capsaicin",
+      "name": "Capsaicin",
+      "group": "small",
+      "source": {
+        "kind": "pubchem",
+        "ref": "1548943"
+      },
+      "atoms": 49,
+      "heavyAtoms": 22,
+      "file": "capsaicin.json"
+    },
+    {
+      "id": "dopamine",
+      "name": "Dopamine",
+      "group": "small",
+      "source": {
+        "kind": "pubchem",
+        "ref": "681"
+      },
+      "atoms": 22,
+      "heavyAtoms": 11,
+      "file": "dopamine.json"
+    },
+    {
+      "id": "serotonin",
+      "name": "Serotonin",
+      "group": "small",
+      "source": {
+        "kind": "pubchem",
+        "ref": "5202"
+      },
+      "atoms": 25,
+      "heavyAtoms": 13,
+      "file": "serotonin.json"
+    },
+    {
+      "id": "adrenaline",
+      "name": "Adrenaline",
+      "group": "small",
+      "source": {
+        "kind": "pubchem",
+        "ref": "5816"
+      },
+      "atoms": 26,
+      "heavyAtoms": 13,
+      "file": "adrenaline.json"
+    },
+    {
+      "id": "glucose",
+      "name": "Glucose",
+      "group": "small",
+      "source": {
+        "kind": "pubchem",
+        "ref": "5793"
+      },
+      "atoms": 24,
+      "heavyAtoms": 12,
+      "file": "glucose.json"
+    },
+    {
+      "id": "ascorbic-acid",
+      "name": "Ascorbic acid",
+      "group": "small",
+      "source": {
+        "kind": "pubchem",
+        "ref": "54670067"
+      },
+      "atoms": 20,
+      "heavyAtoms": 12,
+      "file": "ascorbic-acid.json"
+    },
+    {
+      "id": "cholesterol",
+      "name": "Cholesterol",
+      "group": "medium",
+      "source": {
+        "kind": "pubchem",
+        "ref": "5997"
+      },
+      "atoms": 74,
+      "heavyAtoms": 28,
+      "file": "cholesterol.json"
+    },
+    {
+      "id": "testosterone",
+      "name": "Testosterone",
+      "group": "medium",
+      "source": {
+        "kind": "pubchem",
+        "ref": "6013"
+      },
+      "atoms": 49,
+      "heavyAtoms": 21,
+      "file": "testosterone.json"
+    },
+    {
+      "id": "estradiol",
+      "name": "Estradiol",
+      "group": "medium",
+      "source": {
+        "kind": "pubchem",
+        "ref": "5757"
+      },
+      "atoms": 44,
+      "heavyAtoms": 20,
+      "file": "estradiol.json"
+    },
+    {
+      "id": "morphine",
+      "name": "Morphine",
+      "group": "medium",
+      "source": {
+        "kind": "pubchem",
+        "ref": "5288826"
+      },
+      "atoms": 40,
+      "heavyAtoms": 21,
+      "file": "morphine.json"
+    },
+    {
+      "id": "quinine",
+      "name": "Quinine",
+      "group": "medium",
+      "source": {
+        "kind": "pubchem",
+        "ref": "3034034"
+      },
+      "atoms": 48,
+      "heavyAtoms": 24,
+      "file": "quinine.json"
+    },
+    {
+      "id": "strychnine",
+      "name": "Strychnine",
+      "group": "medium",
+      "source": {
+        "kind": "pubchem",
+        "ref": "441071"
+      },
+      "atoms": 47,
+      "heavyAtoms": 25,
+      "file": "strychnine.json"
+    },
+    {
+      "id": "penicillin-g",
+      "name": "Penicillin G",
+      "group": "medium",
+      "source": {
+        "kind": "pubchem",
+        "ref": "5904"
+      },
+      "atoms": 41,
+      "heavyAtoms": 23,
+      "file": "penicillin-g.json"
+    },
+    {
+      "id": "artemisinin",
+      "name": "Artemisinin",
+      "group": "medium",
+      "source": {
+        "kind": "pubchem",
+        "ref": "68827"
+      },
+      "atoms": 42,
+      "heavyAtoms": 20,
+      "file": "artemisinin.json"
+    },
+    {
+      "id": "beta-carotene",
+      "name": "β-Carotene",
+      "group": "medium",
+      "source": {
+        "kind": "pubchem",
+        "ref": "5280489"
+      },
+      "atoms": 96,
+      "heavyAtoms": 40,
+      "file": "beta-carotene.json"
+    },
+    {
+      "id": "paclitaxel",
+      "name": "Paclitaxel",
+      "group": "large",
+      "source": {
+        "kind": "pdb-ccd",
+        "ref": "TA1"
+      },
+      "atoms": 113,
+      "heavyAtoms": 62,
+      "file": "paclitaxel.json"
+    },
+    {
+      "id": "erythromycin",
+      "name": "Erythromycin",
+      "group": "large",
+      "source": {
+        "kind": "pdb-ccd",
+        "ref": "ERY"
+      },
+      "atoms": 118,
+      "heavyAtoms": 51,
+      "file": "erythromycin.json"
+    },
+    {
+      "id": "vancomycin",
+      "name": "Vancomycin",
+      "group": "large",
+      "source": {
+        "kind": "generated",
+        "ref": "C[C@H]1[C@H]([C@@](C[C@@H](O1)O[C@@H]2[C@H]([C@@H]([C@H](O[C@H]2OC3=C4C=C5C=C3OC6=C(C=C(C=C6)[C@H]([C@H](C(=O)N[C@H](C(=O)N[C@H]5C(=O)N[C@@H]7C8=CC(=C(C=C8)O)C9=C(C=C(C=C9O)O)[C@H](NC(=O)[C@H]([C@@H](C1=CC(=C(O4)C=C1)Cl)O)NC7=O)C(=O)O)CC(=O)N)NC(=O)[C@@H](CC(C)C)NC)O)Cl)CO)O)O)(C)N)O"
+      },
+      "atoms": 176,
+      "heavyAtoms": 101,
+      "file": "vancomycin.json"
+    },
+    {
+      "id": "heme",
+      "name": "Heme",
+      "group": "large",
+      "source": {
+        "kind": "pdb-ccd",
+        "ref": "HEM"
+      },
+      "atoms": 75,
+      "heavyAtoms": 43,
+      "file": "heme.json"
+    },
+    {
+      "id": "chlorophyll-a",
+      "name": "Chlorophyll a",
+      "group": "large",
+      "source": {
+        "kind": "pdb-ccd",
+        "ref": "CLA"
+      },
+      "atoms": 137,
+      "heavyAtoms": 65,
+      "file": "chlorophyll-a.json"
+    },
+    {
+      "id": "c60",
+      "name": "Buckminsterfullerene (C60)",
+      "group": "large",
+      "source": {
+        "kind": "pdb-ccd",
+        "ref": "60C"
+      },
+      "atoms": 60,
+      "heavyAtoms": 60,
+      "file": "c60.json"
+    },
+    {
+      "id": "atp",
+      "name": "ATP",
+      "group": "large",
+      "source": {
+        "kind": "pubchem",
+        "ref": "5957"
+      },
+      "atoms": 47,
+      "heavyAtoms": 31,
+      "file": "atp.json"
+    }
+  ]
+}

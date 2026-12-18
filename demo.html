@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>molecule-field engine demo</title>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js" } }
+</script>
+<style>
+  html, body { margin: 0; height: 100%; font: 12px/1.4 system-ui, sans-serif; }
+  body { display: grid; grid-template-columns: 1fr 260px; }
+  body.page-light { background: #f4f1ea; }
+  body.page-dark { background: #0b0d12; }
+  body.page-checker { background: repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 0 0 / 24px 24px; }
+  #field { position: relative; min-height: 0; }
+  #panel { overflow-y: auto; padding: 8px 10px; background: #1b1f27; color: #dde; }
+  #panel h3 { margin: 10px 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #8af; }
+  #panel label { display: grid; grid-template-columns: 90px 1fr 38px; gap: 4px; align-items: center; margin: 2px 0; }
+  #panel input[type=range] { width: 100%; }
+  #panel output { text-align: right; font-variant-numeric: tabular-nums; }
+  #panel button { margin: 2px 2px 2px 0; }
+  #stats { position: fixed; left: 8px; top: 8px; padding: 4px 8px; background: #000a; color: #9f9; font: 12px ui-monospace, monospace; border-radius: 4px; z-index: 2; }
+  #png { max-width: 100%; margin-top: 6px; border: 1px solid #445; }
+</style>
+</head>
+<body class="page-dark">
+<div id="field"></div>
+<div id="panel"></div>
+<div id="stats">…</div>
+<script type="module">
+import { createMoleculeField } from './engine/molecule-field.js';
+
+// URL params: any settings key (e.g. ?density=40&colorMode=tint&background=transparent),
+// plus helixStyle, helixMotion, helixCount, page (dark|light|checker), molecules (comma ids).
+const params = new URLSearchParams(location.search);
+const parseValue = (v) => (v === 'true' ? true : v === 'false' ? false : v !== '' && !isNaN(+v) ? +v : v);
+const urlSettings = {};
+const special = new Set(['helixStyle', 'helixMotion', 'helixCount', 'page', 'molecules']);
+for (const [k, v] of params) {
+  if (special.has(k)) continue;
+  urlSettings[k] = k === 'background' ? (v === 'transparent' ? { mode: 'transparent' } : { mode: 'solid', color: v }) : parseValue(v);
+}
+
+const base = await (await fetch('./scenes/demo.json', { cache: 'no-store' })).json();
+const sceneFrom = (o = {}) => {
+  const s = structuredClone(base);
+  if (o.molecules) s.molecules = s.molecules.filter((m) => o.molecules.includes(m.id));
+  for (const h of s.helices) {
+    if (o.helixStyle) h.style = o.helixStyle;
+    if (o.helixMotion) h.motion = o.helixMotion;
+    if (o.helixCount !== undefined) h.count = o.helixCount;
+  }
+  return s;
+};
+const sceneOpts = {
+  helixStyle: params.get('helixStyle') ?? 'cartoon', helixMotion: params.get('helixMotion') ?? 'spin',
+  helixCount: params.has('helixCount') ? +params.get('helixCount') : 1,
+  molecules: params.get('molecules')?.split(','),
+};
+document.body.className = `page-${params.get('page') ?? 'dark'}`;
+
+const container = document.getElementById('field');
+let field = createMoleculeField(container, sceneFrom(sceneOpts), { settings: urlSettings });
+window.field = field; // for console checks
+
+// ---- dev panel ----
+const panel = document.getElementById('panel');
+const S = () => field.settings ?? {};
+function group(title) { const h = document.createElement('h3'); h.textContent = title; panel.append(h); }
+function range(key, min, max, stepv) {
+  const l = document.createElement('label');
+  l.innerHTML = `<span>${key}</span><input type=range min=${min} max=${max} step=${stepv}><output></output>`;
+  const [input, out] = [l.querySelector('input'), l.querySelector('output')];
+  input.value = S()[key]; out.textContent = S()[key];
+  input.oninput = () => { field.setSettings({ [key]: +input.value }); out.textContent = input.value; };
+  panel.append(l);
+}
+function select(key, options, apply) {
+  const l = document.createElement('label');
+  l.innerHTML = `<span>${key}</span><select>${options.map((o) => `<option>${o}</option>`).join('')}</select><span></span>`;
+  const sel = l.querySelector('select');
+  sel.value = String(apply ? options[0] : S()[key]);
+  sel.onchange = () => (apply ? apply(sel.value) : field.setSettings({ [key]: parseValue(sel.value) }));
+  panel.append(l);
+  return sel;
+}
+function color(key, get, set) {
+  const l = document.createElement('label');
+  l.innerHTML = `<span>${key}</span><input type=color><span></span>`;
+  const input = l.querySelector('input'); input.value = get();
+  input.oninput = () => set(input.value);
+  panel.append(l);
+}
+function button(text, fn) { const b = document.createElement('button'); b.textContent = text; b.onclick = fn; panel.append(b); return b; }
+
+group('molecules'); range('density', 1, 60, 1); range('scale', 0.2, 4, 0.1); select('hydrogens', ['true', 'false']); select('trueScale', ['false', 'true']);
+group('look'); select('colorMode', ['element', 'tint', 'custom']);
+color('tint', () => S().tint, (v) => field.setSettings({ tint: v }));
+color('custom C', () => '#e0e0e0', (v) => field.setSettings({ customColors: { ...S().customColors, C: v } }));
+select('bondColor', ['split', '#d9d7cf', '#444444']);
+range('atomRadius', 0.05, 1.5, 0.05); range('bondRadius', 0.02, 0.6, 0.01);
+select('background', ['solid', 'transparent', 'solid light'], (v) => field.setSettings({
+  background: v === 'transparent' ? { mode: 'transparent' } : { mode: 'solid', color: v === 'solid light' ? '#f4f1ea' : '#0f1218' } }));
+select('page', ['dark', 'light', 'checker'], (v) => { document.body.className = `page-${v}`; });
+group('depth'); range('depthRange', 0, 1, 0.05); range('focus', 0, 1, 0.05); range('blur', 0, 20, 0.5); range('fade', 0, 1, 0.05);
+group('motion'); select('mode', ['thermal', 'manual']); range('temperature', 50, 1500, 10);
+range('speed', 0, 200, 1); range('speedSpread', 0, 1, 0.05); range('spin', 0, 180, 1); range('spinSpread', 0, 1, 0.05);
+select('direction', ['random', 'shared']); range('angle', -180, 180, 5); range('angleSpread', 0, 180, 5); range('wander', 0, 1, 0.05);
+group('seed'); button('shuffle', () => field.shuffle()); button('seed = 1', () => field.shuffle(1));
+group('performance'); select('fps', ['60', '30']); range('dprCap', 0.5, 3, 0.25);
+group('helix'); range('helixSpin', -180, 180, 5); range('helixRiseSpeed', -200, 200, 5); range('helixScale', 0.2, 4, 0.1);
+const swap = (patch) => { Object.assign(sceneOpts, patch); const s = sceneFrom(sceneOpts); s.settings = S(); field.setScene(s); };
+select('style', ['cartoon', 'atomic'], (v) => swap({ helixStyle: v }));
+select('motion', ['spin', 'rise'], (v) => swap({ helixMotion: v }));
+range.call(null, 'helixCount', 0, 4, 1); panel.lastChild.querySelector('input').oninput = (e) => { swap({ helixCount: +e.target.value }); panel.lastChild.querySelector('output').textContent = e.target.value; };
+group('lifecycle');
+button('pause', () => field.pause()); button('resume', () => field.resume());
+button('destroy', () => { field.destroy(); });
+button('recreate', () => { field.destroy(); field = window.field = createMoleculeField(container, sceneFrom(sceneOpts), { settings: urlSettings }); });
+group('export');
+button('toPNG 1920×1080', async () => {
+  const blob = await field.toPNG({ width: 1920, height: 1080 });
+  let img = document.getElementById('png');
+  if (!img) { img = document.createElement('img'); img.id = 'png'; panel.append(img); }
+  img.src = URL.createObjectURL(blob);
+  window.lastPNG = { size: blob.size, type: blob.type };
+});
+
+// ---- fps meter (browser frame rate while the engine animates) ----
+const stats = document.getElementById('stats');
+let frames = 0, t0 = performance.now();
+(function tick(now) {
+  frames++;
+  if (now - t0 >= 1000) {
+    const n = field.settings ? Math.round(field.settings.density * container.clientWidth * container.clientHeight / 1e6) : 0;
+    window.fps = (frames * 1000) / (now - t0);
+    stats.textContent = `${window.fps.toFixed(1)} fps · ~${n} molecules · ${container.clientWidth}×${container.clientHeight}`;
+    frames = 0; t0 = now;
+  }
+  requestAnimationFrame(tick);
+})(performance.now());
+</script>
+</body>
+</html>

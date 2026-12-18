@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>molecule-field · animated molecule backgrounds</title>
+<meta name="description" content="Make animated backgrounds of floating 3D ball-and-stick molecules for websites and desktop wallpapers.">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+    "openchemlib": "https://unpkg.com/openchemlib@9.26.0/dist/openchemlib.js"
+  }
+}
+</script>
+<link rel="stylesheet" href="editor/editor.css">
+</head>
+<body>
+<main id="stage" aria-label="Live preview"></main>
+<button id="panel-toggle" type="button" aria-controls="panel" aria-expanded="true">
+  <svg viewBox="0 0 20 20" aria-hidden="true" width="16" height="16"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <span class="label">Hide controls</span>
+</button>
+<aside id="panel" aria-label="Controls"></aside>
+<div class="drop-hint" aria-hidden="true">Drop a structure file (.xyz, .sdf, .mol, .pdb) or a scene .json</div>
+<script type="module" src="editor/main.js"></script>
+</body>
+</html>

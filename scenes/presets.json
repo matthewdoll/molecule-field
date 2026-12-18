@@ -1,0 +1,30 @@
+{
+  "format": "molecule-field/presets",
+  "version": 1,
+  "presets": [
+    {
+      "id": "stimulants",
+      "name": "Morning stimulants",
+      "description": "Caffeine and friends in Jmol colours on ink.",
+      "file": "stimulants.json"
+    },
+    {
+      "id": "neurotransmitters",
+      "name": "Neurotransmitters",
+      "description": "Dopamine, serotonin and adrenaline, tinted green on paper.",
+      "file": "neurotransmitters.json"
+    },
+    {
+      "id": "natural-products",
+      "name": "Natural products",
+      "description": "Alkaloids, steroids and paclitaxel drifting slowly.",
+      "file": "natural-products.json"
+    },
+    {
+      "id": "double-helix",
+      "name": "Double helix",
+      "description": "Endless B-DNA columns with sugars and ATP rising past.",
+      "file": "double-helix.json"
+    }
+  ]
+}

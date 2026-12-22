@@ -59,3 +59,7 @@ npm install && npm test
 | `editor/` | The interface and exports |
 | `library/`, `scenes/` | Prepared molecules and example scenes |
 | `docs/` | Design spec and build plan |
+
+## Licence
+
+[MIT](LICENSE)

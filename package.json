@@ -1,6 +1,7 @@
 {
   "name": "molecule-field",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Generator for animated backgrounds of floating ball-and-stick molecules, with a browser editor.",
   "scripts": {

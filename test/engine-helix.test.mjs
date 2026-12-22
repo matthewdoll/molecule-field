@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { riseTiles } from '../engine/helix-tiles.js';
+import { riseTiles } from '../engine/v1/helix-tiles.js';
 
 const norm = (a) => ((a % 360) + 360) % 360;
 
@@ -26,7 +26,7 @@ test('a small offset step moves every tile by that step when no copy wraps', () 
   assert.equal(moved.length, count);
 });
 
-import { joinBonds } from '../engine/helix-tiles.js';
+import { joinBonds } from '../engine/v1/helix-tiles.js';
 import { buildBDNA } from '../chem/dna.js';
 
 // When rise-mode copies are drawn without their join bonds, the atomic DNA column shows a break

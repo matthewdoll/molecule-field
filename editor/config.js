@@ -1,7 +1,11 @@
 // Fixed URLs shared by the editor and its exports.
 
-/** Where published snippets load the engine from. GitHub Pages sends access-control-allow-origin: * (observed 2026-12-11). */
-export const ENGINE_BASE_URL = 'https://matthewdoll.co.uk/molecule-field/engine/';
+/**
+ * Where published snippets load the engine from. Pasted snippets depend on this address, so only
+ * compatible changes go into engine/v1/; a breaking change starts engine/v2/ and leaves v1 in place.
+ * GitHub Pages sends access-control-allow-origin: * (observed 2026-12-11).
+ */
+export const ENGINE_BASE_URL = 'https://matthewdoll.co.uk/molecule-field/engine/v1/';
 
 export const THREE_VERSION = '0.169.0';
 export const THREE_URL = `https://unpkg.com/three@${THREE_VERSION}/build/three.module.js`;

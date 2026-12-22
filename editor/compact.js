@@ -1,7 +1,7 @@
 // Compact mode (?compact=1): the preview, a preset picker, density / speed / blur, and a link to
 // the full editor. Made to sit in an iframe; its state is kept apart from the full editor's.
 
-import { createMoleculeField } from '../engine/molecule-field.js';
+import { createMoleculeField } from '../engine/v1/molecule-field.js';
 import { h, rangeRow, selectRow } from './controls.js';
 import { COMPACT_STORAGE_KEY, normaliseScene } from './state.js';
 import { storage, loadPresets, loadPresetScene } from './storage.js';

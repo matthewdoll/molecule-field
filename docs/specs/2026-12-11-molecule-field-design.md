@@ -45,10 +45,12 @@ There is one repo with plain ES modules and no build step or framework. This mat
 
 | Part | Folder | Job | May import |
 |---|---|---|---|
-| Engine | `engine/` | Draws and moves a scene. Does no network or chemistry | `three` (bare specifier, resolved by the host page's import map) |
-| Structure pipeline | `chem/` | Turns a query or file into 3D atoms and bonds, builds DNA, holds the curated library | `openchemlib`, `engine/elements.js` |
+| Engine | `engine/v1/` | Draws and moves a scene. Does no network or chemistry | `three` (bare specifier, resolved by the host page's import map) |
+| Structure pipeline | `chem/` | Turns a query or file into 3D atoms and bonds, builds DNA, holds the curated library | `openchemlib`, `engine/v1/elements.js` |
 | Editor | `index.html`, `editor/` | The user interface, live preview and exports | engine, chem |
 | Scene file | JSON | The contract between the editor and the engine | — |
+
+The engine folder is versioned because pasted snippets load it from `matthewdoll.co.uk/molecule-field/engine/v1/`. Only compatible changes go into `v1/`. A breaking change to the engine or scene format starts `v2/` and leaves `v1/` in place.
 
 Other folders:
 
@@ -59,7 +61,7 @@ Other folders:
 | `scripts/bake-library.mjs` | Builds `library/` |
 | `test/` | `node --test` suites |
 
-Element data shared by the engine and chem lives in `engine/elements.js`: symbol, mass, covalent radius (Cordero 2008), van der Waals radius and Jmol colour.
+Element data shared by the engine and chem lives in `engine/v1/elements.js`: symbol, mass, covalent radius (Cordero 2008), van der Waals radius and Jmol colour.
 
 ## Scene file (format version 1)
 
@@ -134,7 +136,7 @@ If the sequence length is a multiple of 10, the helix is geometrically periodic.
 
 ## Engine
 
-**API**, in `engine/molecule-field.js`:
+**API**, in `engine/v1/molecule-field.js`:
 
 ```js
 const field = createMoleculeField(container, scene, { settings }); // creates its own canvases in container

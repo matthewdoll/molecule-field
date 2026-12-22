@@ -5,7 +5,7 @@
 //   positions: flat xyz in Å as found in the file (not centred; see structure.js)
 //   bonds: [i, j, order] with i < j; order 1|2|3, 4 = aromatic
 
-import { normalizeSymbol } from '../engine/elements.js';
+import { normalizeSymbol } from '../engine/v1/elements.js';
 import { inferBonds } from './bonds.js';
 
 export class ParseError extends Error {

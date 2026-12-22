@@ -1,7 +1,7 @@
 // Editor state: the working scene (with full settings) plus a little UI state.
 // Pure functions only; the DOM and localStorage live in the callers.
 
-import { DEFAULT_SETTINGS, resolveSettings, validateScene } from '../engine/settings.js';
+import { DEFAULT_SETTINGS, resolveSettings, validateScene } from '../engine/v1/settings.js';
 
 export const STORAGE_KEY = 'molecule-field:editor:v1';
 export const COMPACT_STORAGE_KEY = 'molecule-field:compact:v1';

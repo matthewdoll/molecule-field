@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mulberry32 } from '../engine/random.js';
-import { sampleMotion, thermalSigmaV, wrap, stepHeading, REF_MASS, REF_SPEED } from '../engine/motion.js';
-import { DEFAULT_SETTINGS } from '../engine/settings.js';
+import { mulberry32 } from '../engine/v1/random.js';
+import { sampleMotion, thermalSigmaV, wrap, stepHeading, REF_MASS, REF_SPEED } from '../engine/v1/motion.js';
+import { DEFAULT_SETTINGS } from '../engine/v1/settings.js';
 
 const thermal = { ...DEFAULT_SETTINGS, mode: 'thermal', temperature: 300 };
 function meanSpeed(mass, settings = thermal, n = 20000) {

@@ -2,7 +2,7 @@
 // molecules and chem/dna.js. Re-run after the library is re-baked:  node scripts/build-presets.mjs
 import { readFile, writeFile } from 'node:fs/promises';
 import { buildBDNA } from '../chem/dna.js';
-import { validateScene } from '../engine/settings.js';
+import { validateScene } from '../engine/v1/settings.js';
 import { helixEntry, moleculeEntry } from '../editor/state.js';
 
 const root = new URL('../', import.meta.url);

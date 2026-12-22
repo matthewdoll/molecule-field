@@ -1,7 +1,7 @@
 // The full editor: live preview filling the page, collapsible control panel on the right.
 
-import { createMoleculeField } from '../engine/molecule-field.js';
-import { resolveSettings } from '../engine/settings.js';
+import { createMoleculeField } from '../engine/v1/molecule-field.js';
+import { resolveSettings } from '../engine/v1/settings.js';
 import { h, section, selectRow, perFrame } from './controls.js';
 import { STORAGE_KEY, serializeState, restoreState, normaliseScene, emptyScene } from './state.js';
 import { storage, loadPresets, loadPresetScene } from './storage.js';

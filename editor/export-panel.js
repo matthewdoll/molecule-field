@@ -16,9 +16,9 @@ const fetchText = async (url) => {
 let threeSource = null; // fetched once per session
 const cachedFetch = (url) => (url === THREE_MIN_URL ? (threeSource ??= fetchText(url).catch((e) => { threeSource = null; throw e; })) : fetchText(url));
 
-/** The standalone HTML file for a scene: the engine from this page's own engine/, three from unpkg. */
+/** The standalone HTML file for a scene: the engine from this page's own engine/v1/, three from unpkg. */
 export async function buildStandalone(scene, title) {
-  const bundle = await bundleModules(new URL('engine/molecule-field.js', document.baseURI).href, { fetchText: cachedFetch, bare: { three: THREE_MIN_URL } });
+  const bundle = await bundleModules(new URL('engine/v1/molecule-field.js', document.baseURI).href, { fetchText: cachedFetch, bare: { three: THREE_MIN_URL } });
   return standaloneHtml({ packed: await packBundle(bundle), scene, title });
 }
 

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { layerLook } from '../engine/depth.js';
+import { layerLook } from '../engine/v1/depth.js';
 
 // When focus stops selecting the sharp layer, the depth-of-field effect blurs the wrong layer.
 test('focus picks the sharp layer; blur and fade peak at the layer farthest from it', () => {

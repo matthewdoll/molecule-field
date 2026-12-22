@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateScene, resolveSettings, DEFAULT_SETTINGS, allocateCounts } from '../engine/settings.js';
+import { validateScene, resolveSettings, DEFAULT_SETTINGS, allocateCounts } from '../engine/v1/settings.js';
 
 const water = {
   id: 'water', name: 'Water', source: { kind: 'file', ref: 'w.xyz' },

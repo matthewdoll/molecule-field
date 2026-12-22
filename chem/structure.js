@@ -1,7 +1,7 @@
 // Final shape shared by every route into the pipeline (resolve, file import, library bake):
 // positions centred on the geometric centroid and rounded to 3 dp, as the scene format requires.
 
-import { isTransitionMetal } from '../engine/elements.js';
+import { isTransitionMetal } from '../engine/v1/elements.js';
 import { parseStructure } from './parse.js';
 
 const round3 = (x) => Math.round(x * 1000) / 1000 || 0; // `|| 0` turns -0 into 0

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_SETTINGS, resolveSettings, validateScene } from '../engine/settings.js';
+import { DEFAULT_SETTINGS, resolveSettings, validateScene } from '../engine/v1/settings.js';
 import { buildBDNA } from '../chem/dna.js';
 import { settingsDiff, serializeState, restoreState, helixEntry, uniqueId, exportScene } from '../editor/state.js';
 import { snippetHtml, jsonForHtml } from '../editor/snippet.js';
@@ -57,7 +57,7 @@ test('snippetHtml inline mode embeds a parseable scene and uses the public engin
   assert.deepEqual(scene.settings, { blur: 3 });
   const html = snippetHtml(scene, { mode: 'inline' });
   assert.match(html, /"three": "https:\/\/unpkg\.com\/three@0\.169\.0\/build\/three\.module\.js"/);
-  assert.match(html, /from 'https:\/\/matthewdoll\.co\.uk\/molecule-field\/engine\/molecule-field\.js'/);
+  assert.match(html, /from 'https:\/\/matthewdoll\.co\.uk\/molecule-field\/engine\/v1\/molecule-field\.js'/);
   const json = /<script type="application\/json" id="molecule-field-scene">([\s\S]*?)<\/script>/.exec(html)[1];
   assert.deepEqual(JSON.parse(json), scene);
   assert.ok(!jsonForHtml({ a: '<!--</script>' }).includes('<'));

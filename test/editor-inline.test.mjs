@@ -27,7 +27,7 @@ test('findImports sees every static import and re-export form, and nothing else'
 // When the bundle misorders or mis-links modules, the exported page throws on load. This links the
 // real engine graph (plus three from node_modules) the way the exported page does, and runs it.
 test('bundleModules + linkModules turn the real engine into one self-linking graph', async () => {
-  const entry = new URL('engine/molecule-field.js', root).href;
+  const entry = new URL('engine/v1/molecule-field.js', root).href;
   const bundle = await bundleModules(entry, { fetchText: readUrl, bare: { three: THREE_FILE } });
   for (const m of bundle.modules) {
     for (const { specifier } of findImports(m.code)) assert.match(specifier, /^@mf:\d+@$/);

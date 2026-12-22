@@ -2,7 +2,7 @@
 // one descriptor table over the engine's settings reference.
 
 import { h, uid, section, rangeRow, selectRow, checkRow, colorRow, button } from './controls.js';
-import { getElement } from '../engine/elements.js';
+import { getElement } from '../engine/v1/elements.js';
 
 const range = (key, label, min, max, step, extra = {}) => ({ type: 'range', key, label, min, max, step, ...extra });
 const select = (key, label, options, extra = {}) => ({ type: 'select', key, label, options, ...extra });

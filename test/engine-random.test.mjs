@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mulberry32, sampleRayleigh, sampleMaxwell } from '../engine/random.js';
+import { mulberry32, sampleRayleigh, sampleMaxwell } from '../engine/v1/random.js';
 
 // When a seed stops reproducing a layout (shared scenes and PNGs drift), this goes red.
 test('mulberry32 is deterministic per seed and differs across seeds', () => {

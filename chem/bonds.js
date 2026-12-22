@@ -2,7 +2,7 @@
 // Atoms a and b are bonded when d < (r_cov,a + r_cov,b) * tolerance, where tolerance is 1.15,
 // or 1.25 when either partner is a transition metal (spec, "Structure pipeline").
 
-import { getElement } from '../engine/elements.js';
+import { getElement } from '../engine/v1/elements.js';
 
 const TOLERANCE = 1.15;
 const METAL_TOLERANCE = 1.25;
